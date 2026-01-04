@@ -1,0 +1,23 @@
+=== Efficiency Report for pima_diabetes ===
+Timestamp: 2025-12-20 21:16:29
+========================================
+
+[Configuration]
+  - Adaptive K (Neighbors): 9
+  - Features Kept: 8
+  - Epochs: 100
+  - Batch Size: 8
+
+[Training Efficiency]
+  - Total Training Time: 1015.55 sec
+  - Time per Epoch:      10.1555 sec
+  - Max GPU Memory:      1687.23 MB
+
+[Sampling Efficiency]
+  - Total Sampling Time: 4819.67 sec
+  - Throughput:          0.13 samples/sec
+  - Max GPU Memory:      1058.11 MB
+
+[Overall]
+  - Total Experiment Time: 5835.22 sec
+========================================

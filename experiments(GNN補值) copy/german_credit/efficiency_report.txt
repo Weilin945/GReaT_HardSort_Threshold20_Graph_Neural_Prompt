@@ -1,0 +1,23 @@
+=== Efficiency Report for german_credit ===
+Timestamp: 2025-12-20 21:42:13
+========================================
+
+[Configuration]
+  - Adaptive K (Neighbors): 10
+  - Features Kept: 17
+  - Epochs: 100
+  - Batch Size: 8
+
+[Training Efficiency]
+  - Total Training Time: 1768.48 sec
+  - Time per Epoch:      17.6848 sec
+  - Max GPU Memory:      2166.66 MB
+
+[Sampling Efficiency]
+  - Total Sampling Time: 6070.45 sec
+  - Throughput:          0.13 samples/sec
+  - Max GPU Memory:      1087.35 MB
+
+[Overall]
+  - Total Experiment Time: 7838.93 sec
+========================================

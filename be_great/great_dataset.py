@@ -1,6 +1,7 @@
 import random
 import typing as tp
 import numpy as np
+import torch
 
 from datasets import Dataset
 from dataclasses import dataclass
@@ -9,21 +10,23 @@ from transformers import DataCollatorWithPadding
 
 class GReaTDataset(Dataset):
     """GReaT Dataset
-    The GReaTDataset overwrites the _getitem function of the HuggingFace Dataset Class to include the permutation step.
+    Combines:
+    1. Feature Permutation (Hard/Soft Sorting)
+    2. Graph Node Indexing (for Relational GNN)
     """
 
     def set_tokenizer(self, tokenizer, float_precision=None):
         self.tokenizer = tokenizer
         self.float_precision = float_precision
         self.feature_weights = None
-        self.is_hard_sorting = False  # [New] 預設為關閉 (軟排序)
+        self.is_hard_sorting = False 
 
     def set_feature_weights(self, weights: dict):
         """Set importance weights for each feature."""
         self.feature_weights = weights
 
     def set_hard_sorting(self, enabled: bool):
-        """[New] Enable or disable hard sorting (deterministic order)."""
+        """Enable or disable hard sorting (deterministic order)."""
         self.is_hard_sorting = enabled
 
     def _format_value(self, value):
@@ -41,26 +44,24 @@ class GReaTDataset(Dataset):
         col_names = row.column_names
         num_cols = row.num_columns
 
-        # --- 排列邏輯核心 ---
+        # --- [Logic 1] Column Permutation (Sorting) ---
         if self.feature_weights:
-            # 1. 準備權重陣列
+            # 取得權重陣列
             weights = np.array([self.feature_weights.get(name, 1.0) for name in col_names])
             
             if self.is_hard_sorting:
-                # [模式 A: 硬排序]
-                # 直接依權重由大到小排序 (argsort 預設由小到大，所以加負號變成由大到小)
-                # 這會產生固定的順序：Target -> Most Important -> ... -> Least Important
+                # [Hard Sort] 權重大的排前面 (Descending)
                 shuffle_idx = np.argsort(-weights).tolist()
             else:
-                # [模式 B: 軟排序 (加權隨機)]
+                # [Soft Sort] 加權隨機
                 weight_sum = weights.sum()
                 probs = weights / weight_sum if weight_sum > 0 else np.ones(num_cols) / num_cols
                 shuffle_idx = np.random.choice(range(num_cols), size=num_cols, replace=False, p=probs).tolist()
         else:
-            # [模式 C: 純隨機 (原版)]
+            # [Random] 純隨機
             shuffle_idx = list(range(num_cols))
             random.shuffle(shuffle_idx)
-        # --------------------
+        # ---------------------------------------------
 
         shuffled_text = ", ".join(
             [
@@ -70,6 +71,14 @@ class GReaTDataset(Dataset):
             ]
         )
         tokenized_text = self.tokenizer(shuffled_text, padding=True)
+        
+        # --- [Logic 2] Graph Node Index Injection ---
+        # 為了讓 GNN 知道這是哪一筆資料，我們回傳原始的 row index
+        if isinstance(key, int):
+            tokenized_text["node_idx"] = [key]
+        elif isinstance(key, str):
+            tokenized_text["node_idx"] = [int(key)]
+        
         return tokenized_text
 
     def __getitems__(self, keys: tp.Union[int, slice, str, list]):
@@ -90,4 +99,10 @@ class GReaTDataCollator(DataCollatorWithPadding):
             return_tensors=self.return_tensors,
         )
         batch["labels"] = batch["input_ids"].clone()
+        
+        # 處理 node_idx (堆疊成 Tensor)
+        if "node_idx" in features[0]:
+            node_indices = [f["node_idx"][0] for f in features]
+            batch["node_idx"] = torch.tensor(node_indices, dtype=torch.long)
+            
         return batch

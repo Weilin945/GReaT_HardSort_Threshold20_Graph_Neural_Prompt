@@ -1,0 +1,23 @@
+=== Efficiency Report for heart_failure_clinical_records ===
+Timestamp: 2025-12-20 19:31:31
+========================================
+
+[Configuration]
+  - Adaptive K (Neighbors): 8
+  - Features Kept: 11
+  - Epochs: 100
+  - Batch Size: 8
+
+[Training Efficiency]
+  - Total Training Time: 387.88 sec
+  - Time per Epoch:      3.8788 sec
+  - Max GPU Memory:      1798.33 MB
+
+[Sampling Efficiency]
+  - Total Sampling Time: 2621.18 sec
+  - Throughput:          0.09 samples/sec
+  - Max GPU Memory:      1016.32 MB
+
+[Overall]
+  - Total Experiment Time: 3009.05 sec
+========================================

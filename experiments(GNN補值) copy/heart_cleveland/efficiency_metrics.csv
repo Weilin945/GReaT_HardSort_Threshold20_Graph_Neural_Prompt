@@ -1,0 +1,2 @@
+train_time_total_sec,train_time_per_epoch_sec,train_max_gpu_mb,graph_neighbors_k,sampling_time_total_sec,sampling_throughput_samples_per_sec,sampling_max_gpu_mb,total_experiment_time_sec,n_features_kept
+388.2160005569458,3.882160005569458,1724.05126953125,8,2540.6686551570892,0.0952505158469935,1021.396484375,2928.884655714035,12

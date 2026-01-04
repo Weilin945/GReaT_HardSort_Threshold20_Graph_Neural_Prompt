@@ -1,0 +1,23 @@
+=== Efficiency Report for parkinsons ===
+Timestamp: 2025-12-20 17:40:39
+========================================
+
+[Configuration]
+  - Adaptive K (Neighbors): 7
+  - Features Kept: 19
+  - Epochs: 100
+  - Batch Size: 8
+
+[Training Efficiency]
+  - Total Training Time: 197.27 sec
+  - Time per Epoch:      1.9727 sec
+  - Max GPU Memory:      2592.06 MB
+
+[Sampling Efficiency]
+  - Total Sampling Time: 1333.29 sec
+  - Throughput:          0.12 samples/sec
+  - Max GPU Memory:      1022.71 MB
+
+[Overall]
+  - Total Experiment Time: 1530.56 sec
+========================================

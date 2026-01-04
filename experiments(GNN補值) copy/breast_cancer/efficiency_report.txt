@@ -1,0 +1,23 @@
+=== Efficiency Report for breast_cancer ===
+Timestamp: 2025-12-20 18:50:19
+========================================
+
+[Configuration]
+  - Adaptive K (Neighbors): 9
+  - Features Kept: 25
+  - Epochs: 100
+  - Batch Size: 8
+
+[Training Efficiency]
+  - Total Training Time: 910.59 sec
+  - Time per Epoch:      9.1059 sec
+  - Max GPU Memory:      2734.84 MB
+
+[Sampling Efficiency]
+  - Total Sampling Time: 4602.98 sec
+  - Throughput:          0.10 samples/sec
+  - Max GPU Memory:      1032.98 MB
+
+[Overall]
+  - Total Experiment Time: 5513.57 sec
+========================================

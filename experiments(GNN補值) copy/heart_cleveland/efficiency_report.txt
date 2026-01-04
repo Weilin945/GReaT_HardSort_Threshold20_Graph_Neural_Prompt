@@ -1,0 +1,23 @@
+=== Efficiency Report for heart_cleveland ===
+Timestamp: 2025-12-20 19:39:11
+========================================
+
+[Configuration]
+  - Adaptive K (Neighbors): 8
+  - Features Kept: 12
+  - Epochs: 100
+  - Batch Size: 8
+
+[Training Efficiency]
+  - Total Training Time: 388.22 sec
+  - Time per Epoch:      3.8822 sec
+  - Max GPU Memory:      1724.05 MB
+
+[Sampling Efficiency]
+  - Total Sampling Time: 2540.67 sec
+  - Throughput:          0.10 samples/sec
+  - Max GPU Memory:      1021.40 MB
+
+[Overall]
+  - Total Experiment Time: 2928.88 sec
+========================================

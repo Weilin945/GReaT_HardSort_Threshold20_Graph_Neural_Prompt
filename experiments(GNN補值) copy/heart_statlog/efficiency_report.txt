@@ -1,0 +1,23 @@
+=== Efficiency Report for heart_statlog ===
+Timestamp: 2025-12-20 18:20:39
+========================================
+
+[Configuration]
+  - Adaptive K (Neighbors): 8
+  - Features Kept: 12
+  - Epochs: 100
+  - Batch Size: 8
+
+[Training Efficiency]
+  - Total Training Time: 216.97 sec
+  - Time per Epoch:      2.1697 sec
+  - Max GPU Memory:      1762.41 MB
+
+[Sampling Efficiency]
+  - Total Sampling Time: 2181.36 sec
+  - Throughput:          0.10 samples/sec
+  - Max GPU Memory:      1018.86 MB
+
+[Overall]
+  - Total Experiment Time: 2398.33 sec
+========================================

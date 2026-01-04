@@ -1,0 +1,23 @@
+=== Efficiency Report for australian_credit ===
+Timestamp: 2025-12-20 20:19:58
+========================================
+
+[Configuration]
+  - Adaptive K (Neighbors): 9
+  - Features Kept: 12
+  - Epochs: 100
+  - Batch Size: 8
+
+[Training Efficiency]
+  - Total Training Time: 896.36 sec
+  - Time per Epoch:      8.9636 sec
+  - Max GPU Memory:      1790.99 MB
+
+[Sampling Efficiency]
+  - Total Sampling Time: 6259.82 sec
+  - Throughput:          0.09 samples/sec
+  - Max GPU Memory:      1049.28 MB
+
+[Overall]
+  - Total Experiment Time: 7156.18 sec
+========================================

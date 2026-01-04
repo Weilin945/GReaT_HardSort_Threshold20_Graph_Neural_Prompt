@@ -1,0 +1,23 @@
+=== Efficiency Report for mammographic_mass ===
+Timestamp: 2025-12-20 22:41:06
+========================================
+
+[Configuration]
+  - Adaptive K (Neighbors): 10
+  - Features Kept: 5
+  - Epochs: 100
+  - Batch Size: 8
+
+[Training Efficiency]
+  - Total Training Time: 598.57 sec
+  - Time per Epoch:      5.9857 sec
+  - Max GPU Memory:      1716.08 MB
+
+[Sampling Efficiency]
+  - Total Sampling Time: 4476.58 sec
+  - Throughput:          0.17 samples/sec
+  - Max GPU Memory:      1082.00 MB
+
+[Overall]
+  - Total Experiment Time: 5075.15 sec
+========================================

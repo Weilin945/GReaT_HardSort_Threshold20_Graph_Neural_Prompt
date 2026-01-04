@@ -1,0 +1,23 @@
+=== Efficiency Report for ilpd ===
+Timestamp: 2025-12-20 18:41:21
+========================================
+
+[Configuration]
+  - Adaptive K (Neighbors): 9
+  - Features Kept: 9
+  - Epochs: 100
+  - Batch Size: 8
+
+[Training Efficiency]
+  - Total Training Time: 497.78 sec
+  - Time per Epoch:      4.9778 sec
+  - Max GPU Memory:      1663.24 MB
+
+[Sampling Efficiency]
+  - Total Sampling Time: 4590.52 sec
+  - Throughput:          0.10 samples/sec
+  - Max GPU Memory:      1039.61 MB
+
+[Overall]
+  - Total Experiment Time: 5088.30 sec
+========================================
